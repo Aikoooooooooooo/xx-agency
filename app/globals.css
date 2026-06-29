@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Base agence XX */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0F0F10;
+  color: #F2EFEB;
+  font-family: Arial, Helvetica, sans-serif;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keep native text cursor for form fields */
+input,
+textarea,
+select,
+button {
+  cursor: auto;
+}
+
+/* Optional helper for cursor transitions */
+.custom-cursor {
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* Halo for cursor */
+.cursor-halo {
+  border-radius: 9999px;
+  background-image: radial-gradient(circle at 30% 30%, rgba(128,0,32,0.22) 0%, rgba(128,0,32,0.06) 40%, rgba(128,0,32,0.00) 70%), linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(128,0,32,0.06) 50%, rgba(255,255,255,0.02) 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  opacity: 0.95;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+@keyframes haloPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.92);
+    opacity: 0.85;
+  }
+}
+
+.cursor-halo.animate {
+  animation: haloPulse 1200ms ease-in-out infinite;
+}
+
+@keyframes haloFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+.cursor-halo.flow {
+  animation: haloPulse 1200ms ease-in-out infinite, haloFlow 2400ms linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+  will-change: transform;
+}
+
+.animate-fadeUp {
+  animation: fadeUp 800ms cubic-bezier(0.2, 0.9, 0.2, 1);
+  will-change: transform, opacity;
+}
