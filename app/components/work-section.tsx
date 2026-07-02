@@ -31,6 +31,9 @@ export default function WorkSection() {
     }
 
     const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let previousRootOverflow = "";
+    let previousBodyOverflow = "";
+    let isScrollLocked = false;
 
     if (reduceMotionQuery.matches) {
       frameRef.current = requestAnimationFrame(() => {
@@ -46,6 +49,28 @@ export default function WorkSection() {
 
     const getSectionTop = () => section.getBoundingClientRect().top + window.scrollY;
 
+    const lockScroll = () => {
+      if (isScrollLocked) {
+        return;
+      }
+
+      previousRootOverflow = document.documentElement.style.overflow;
+      previousBodyOverflow = document.body.style.overflow;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      isScrollLocked = true;
+    };
+
+    const unlockScroll = () => {
+      if (!isScrollLocked) {
+        return;
+      }
+
+      document.documentElement.style.overflow = previousRootOverflow;
+      document.body.style.overflow = previousBodyOverflow;
+      isScrollLocked = false;
+    };
+
     const pinSection = () => {
       window.scrollTo(0, getSectionTop());
     };
@@ -55,6 +80,11 @@ export default function WorkSection() {
 
       progressRef.current = clampedProgress;
       isPinnedRef.current = clampedProgress > 0 && clampedProgress < 1;
+      if (isPinnedRef.current) {
+        lockScroll();
+      } else {
+        unlockScroll();
+      }
       setProgress(clampedProgress);
     };
 
@@ -102,6 +132,7 @@ export default function WorkSection() {
         return false;
       }
 
+      lockScroll();
       pinSection();
       commitProgress(progress + deltaY / animationScrollDistance);
       return true;
@@ -170,6 +201,7 @@ export default function WorkSection() {
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
       window.removeEventListener("touchcancel", onTouchEnd);
+      unlockScroll();
 
       if (frameRef.current != null) {
         cancelAnimationFrame(frameRef.current);
@@ -268,7 +300,7 @@ export default function WorkSection() {
                 className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_50%_35%,rgba(255,255,255,0.12),transparent_32%)]"
                 style={{ opacity: titleOpacity }}
               >
-                <p className="text-[clamp(2.7rem,14vw,6rem)] font-semibold uppercase leading-none tracking-[0.08em] text-white">
+                <p className="text-[clamp(2rem,10vw,4.6rem)] font-semibold uppercase leading-none tracking-[0.08em] text-white">
                   Work
                 </p>
               </div>
@@ -277,9 +309,9 @@ export default function WorkSection() {
                 className="absolute inset-0 bg-black transition-opacity duration-300"
                 style={{ opacity: 0.22 - videoOpacity * 0.12 }}
               />
-              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between text-[0.58rem] uppercase tracking-[0.22em] text-white/65 sm:text-[0.66rem]">
+              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between text-[0.48rem] uppercase tracking-[0.2em] text-white/65 sm:text-[0.56rem]">
                 <span>XX</span>
-                <span>9:16</span>
+                <span>agency</span>
               </div>
             </div>
           </div>

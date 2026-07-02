@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AboutSection from "@/app/components/about-section";
 import ContactSection from "@/app/components/contact-section";
+import IntroExperience from "@/app/components/intro-experience";
 import WorkSection from "@/app/components/work-section";
 
 const team = [
@@ -29,6 +30,8 @@ const team = [
 export default function Home() {
   return (
     <main className="overflow-x-hidden bg-[#0B0B0D] text-white">
+      <IntroExperience />
+
       <div className="pointer-events-none fixed inset-0 bg-[url('https://www.transparenttextures.com/patterns/noise.png')] opacity-30 mix-blend-overlay" />
       <div className="pointer-events-none fixed inset-0 bg-radial-gradient from-transparent via-transparent to-black opacity-60" />
 
@@ -41,7 +44,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="relative flex min-h-[104svh] items-center justify-center px-4 pb-24 pt-32 sm:min-h-[112svh] sm:px-6 sm:pb-28 sm:pt-36 lg:px-8">
+      <section className="hidden">
         <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover opacity-35 sm:opacity-40">
           <source src="/background.mp4" type="video/mp4" />
         </video>
@@ -55,7 +58,6 @@ export default function Home() {
               alt="XX Agency"
               width={637}
               height={735}
-              priority
               className="h-auto w-[min(68vw,18rem)] drop-shadow-[0_0_28px_rgba(255,255,255,0.35)] sm:w-[min(44vw,23rem)]"
             />
 

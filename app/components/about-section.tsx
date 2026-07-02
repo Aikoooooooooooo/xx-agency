@@ -15,7 +15,6 @@ const copy = [
   },
   {
     align: "right",
-    label: "Presence",
     text: (
       <>
         Nous construisons des univers visuels qui donnent une présence claire aux marques,
@@ -25,7 +24,6 @@ const copy = [
   },
   {
     align: "left",
-    label: "Intention",
     text: <>Chaque détail sert une direction: créer une image forte, fluide et immédiatement reconnaissable.</>,
   },
 ] as const;
@@ -101,17 +99,23 @@ export default function AboutSection() {
 
           return (
             <div
-              key={item.label}
+              key={item.label ?? index}
               data-about-index={index}
               className={`w-[min(92vw,46rem)] transition-all duration-700 ease-out sm:w-[min(86vw,52rem)] lg:w-[min(58vw,60rem)] ${
                 isRight ? "ml-auto pt-12 text-right sm:pt-20 lg:pt-32" : "mr-auto text-left"
               } ${isVisible ? "translate-y-0 opacity-100 blur-0" : "translate-y-10 opacity-0 blur-sm"}`}
               style={{ transitionDelay: `${index * 90}ms` }}
             >
-              <p className="text-[0.64rem] uppercase tracking-[0.32em] text-white/42 sm:text-[0.7rem] sm:tracking-[0.45em]">
-                {item.label}
-              </p>
-              <p className="mt-8 text-[1.65rem] leading-[1.08] text-white/72 sm:mt-10 sm:text-4xl lg:text-[3.25rem]">
+              {item.label ? (
+                <p className="text-[0.64rem] uppercase tracking-[0.32em] text-white/42 sm:text-[0.7rem] sm:tracking-[0.45em]">
+                  {item.label}
+                </p>
+              ) : null}
+              <p
+                className={`text-[1.65rem] leading-[1.08] text-white/72 sm:text-4xl lg:text-[3.25rem] ${
+                  item.label ? "mt-8 sm:mt-10" : ""
+                }`}
+              >
                 {item.text}
               </p>
             </div>
