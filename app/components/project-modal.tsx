@@ -7,7 +7,7 @@ import type { Project, ProjectMedia } from "@/app/data/content";
 function renderMedia(media: ProjectMedia, title: string) {
   if (media.type === "video") {
     return (
-      <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/60">
+      <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-[1rem] border border-white/10 bg-black/60 sm:max-w-[360px] sm:rounded-[1.5rem]">
         <div className="relative aspect-[9/16] overflow-hidden bg-black">
           <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover">
             <source src={media.src} type="video/mp4" />
@@ -19,7 +19,7 @@ function renderMedia(media: ProjectMedia, title: string) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[1.5rem] border border-white/10 bg-black/60">
+    <div className="mx-auto w-full max-w-[260px] overflow-hidden rounded-[1rem] border border-white/10 bg-black/60 sm:max-w-[360px] sm:rounded-[1.5rem]">
       <div className="relative aspect-[9/16] overflow-hidden bg-black">
         <Image
           src={media.src}
@@ -27,10 +27,9 @@ function renderMedia(media: ProjectMedia, title: string) {
           width={900}
           height={1400}
           className="h-full w-full object-cover"
-          unoptimized
           loading="lazy"
           decoding="async"
-          sizes="(max-width: 768px) 100vw, 360px"
+          sizes="(max-width: 768px) 260px, 360px"
         />
       </div>
     </div>
@@ -44,32 +43,32 @@ export default function ProjectModal({ project, isVisible, onClose }: { project:
   const isMultiMedia = mediaItems.length > 1;
 
   return (
-    <div className={`fixed inset-0 z-[60] flex items-center justify-center px-4 py-8 transition-all duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}>
+    <div className={`fixed inset-0 z-[60] flex items-end justify-center px-2 py-2 transition-all duration-300 sm:items-center sm:px-4 sm:py-8 ${isVisible ? "opacity-100" : "opacity-0"}`}>
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
 
       <div
         onClick={(event) => event.stopPropagation()}
-        className={`relative w-full max-w-5xl rounded-[2rem] border border-white/10 bg-[#111113] p-6 shadow-2xl transition-all duration-300 md:p-8 ${isVisible ? "translate-y-0 scale-100" : "translate-y-6 scale-95"}`}
+        className={`relative max-h-[92svh] w-full max-w-5xl overflow-y-auto rounded-[1.25rem] border border-white/10 bg-[#111113] p-5 pb-6 shadow-2xl transition-all duration-300 sm:rounded-[2rem] md:p-8 ${isVisible ? "translate-y-0 scale-100" : "translate-y-6 scale-95"}`}
       >
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-xl text-white/70 transition hover:bg-white/10 hover:text-white"
+          className="sticky left-full top-0 z-10 -mr-1 -mt-1 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/10 text-xl text-white/80 backdrop-blur transition hover:bg-white/15 hover:text-white sm:absolute sm:right-4 sm:top-4 sm:m-0"
           aria-label="Fermer la fenêtre"
         >
           ×
         </button>
 
-        <div className="grid gap-8 md:grid-cols-[1.05fr_0.95fr]">
-          <div className="space-y-4">
-            <p className="text-[0.7rem] uppercase tracking-[0.35em] text-white/40">Project detail</p>
-            <h3 className="text-3xl font-light">{project.title}</h3>
-            <p className="text-white/70 leading-relaxed">{project.description}</p>
+        <div className="grid gap-6 md:grid-cols-[1.05fr_0.95fr] md:gap-8">
+          <div className="space-y-3 sm:space-y-4">
+            <p className="text-[0.65rem] uppercase tracking-[0.28em] text-white/40 sm:text-[0.7rem] sm:tracking-[0.35em]">Project detail</p>
+            <h3 className="text-2xl font-light sm:text-3xl">{project.title}</h3>
+            <p className="text-sm leading-relaxed text-white/70 sm:text-base">{project.description}</p>
           </div>
 
           <div className="space-y-4">
-            <div className="overflow-hidden rounded-[1.6rem] bg-transparent">
-              <div className="relative overflow-hidden rounded-[1.2rem]">
+            <div className="overflow-hidden rounded-[1rem] bg-transparent sm:rounded-[1.6rem]">
+              <div className="relative overflow-hidden rounded-[1rem] sm:rounded-[1.2rem]">
                 <div
                   className="flex transition-transform duration-500 ease-out"
                   style={{ transform: `translateX(-${activeIndex * 100}%)` }}

@@ -9,12 +9,34 @@ body {
   background: #0F0F10;
   color: #F2EFEB;
   font-family: Arial, Helvetica, sans-serif;
-  cursor: none;
+  cursor: auto;
   overflow-x: hidden;
 }
 
 * {
   box-sizing: border-box;
+}
+
+nav {
+  scrollbar-width: none;
+}
+
+nav::-webkit-scrollbar {
+  display: none;
+}
+
+.work-video-row {
+  scrollbar-width: none;
+}
+
+.work-video-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -38,54 +60,6 @@ textarea,
 select,
 button {
   cursor: auto;
-}
-
-/* Optional helper for cursor transitions */
-.custom-cursor {
-  transition: transform 180ms cubic-bezier(.2,.9,.2,1);
-}
-
-/* Halo for cursor */
-.cursor-halo {
-  border-radius: 9999px;
-  background-image: radial-gradient(circle at 30% 30%, rgba(128,0,32,0.22) 0%, rgba(128,0,32,0.06) 40%, rgba(128,0,32,0.00) 70%), linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(128,0,32,0.06) 50%, rgba(255,255,255,0.02) 100%);
-  background-size: 200% 100%;
-  background-position: 0% 50%;
-  opacity: 0.95;
-  transform: translate(-50%, -50%);
-  mix-blend-mode: screen;
-}
-
-@keyframes haloPulse {
-  0% {
-    transform: translate(-50%, -50%) scale(0.92);
-    opacity: 0.85;
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.65;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(0.92);
-    opacity: 0.85;
-  }
-}
-
-.cursor-halo.animate {
-  animation: haloPulse 1200ms ease-in-out infinite;
-}
-
-@keyframes haloFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
-.cursor-halo.flow {
-  animation: haloPulse 1200ms ease-in-out infinite, haloFlow 2400ms linear infinite;
 }
 
 @keyframes marquee {

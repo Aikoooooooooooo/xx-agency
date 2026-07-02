@@ -1,21 +1,28 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+
+const trail = Array.from({ length: 18 }, (_, index) => {
+  const progress = index / 17;
+
+  return {
+    size: 118 - progress * 72,
+    lag: 0.42 - progress * 0.24,
+    opacity: 0.68 - progress * 0.46,
+    blur: 3 + progress * 12,
+    delay: index * 0.17,
+  };
+});
 
 export default function Cursor(): React.JSX.Element | null {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-
-  const haloRef = useRef<HTMLDivElement | null>(null);
+  const particleRefs = useRef<Array<HTMLDivElement | null>>([]);
   const rafRef = useRef<number | null>(null);
-  const lastRef = useRef({ x: 0, y: 0 });
-  const haloPos = useRef({ x: 0, y: 0 });
-  const flowTarget = useRef({ x: 0, y: 0 });
-  const posRef = useRef({ x: 0, y: 0 });
-  const hoveringRef = useRef(false);
-
-  const size = 28;
-  const shadowColor = "#800020";
+  const targetRef = useRef({ x: 0, y: 0 });
+  const previousTargetRef = useRef({ x: 0, y: 0 });
+  const velocityRef = useRef({ x: 0, y: 0 });
+  const particlesRef = useRef(trail.map(() => ({ x: 0, y: 0 })));
+  const initializedRef = useRef(false);
+  const idleFramesRef = useRef(0);
 
   useEffect(() => {
     const pointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -25,131 +32,120 @@ export default function Cursor(): React.JSX.Element | null {
       return;
     }
 
-    const onMove = (e: PointerEvent) => {
-      const x = e.clientX;
-      const y = e.clientY;
-      const dx = x - lastRef.current.x;
-      const dy = y - lastRef.current.y;
-      lastRef.current.x = x;
-      lastRef.current.y = y;
-      posRef.current = { x, y };
+    document.body.classList.add("has-liquid-cursor");
 
-      setPos({ x, y });
+    const tick = () => {
+      const velocity = velocityRef.current;
+      const speed = Math.hypot(velocity.x, velocity.y);
+      const time = performance.now() / 1000;
 
-      const flowFactor = 0.22;
-      const maxFlow = 48;
-      flowTarget.current.x = Math.max(Math.min(-dx * flowFactor, maxFlow), -maxFlow);
-      flowTarget.current.y = Math.max(Math.min(-dy * flowFactor, maxFlow), -maxFlow);
+      trail.forEach((particle, index) => {
+        const current = particlesRef.current[index];
+        const leader = index === 0 ? targetRef.current : particlesRef.current[index - 1];
+
+        current.x += (leader.x - current.x) * particle.lag;
+        current.y += (leader.y - current.y) * particle.lag;
+
+        const next = index === 0 ? targetRef.current : particlesRef.current[Math.max(0, index - 1)];
+        const dx = next.x - current.x;
+        const dy = next.y - current.y;
+        const segmentSpeed = Math.hypot(dx, dy);
+        const angle = segmentSpeed > 0.01 ? (Math.atan2(dy, dx) * 180) / Math.PI : 0;
+        const flow = Math.min((speed + segmentSpeed) / 46, 1);
+        const wave = Math.sin(time * 3.2 + particle.delay) * 0.08;
+        const driftX = Math.sin(time * 2.1 + index * 0.8) * (2 + flow * 5);
+        const driftY = Math.cos(time * 1.9 + index * 0.65) * (2 + flow * 5);
+        const stretch = 1 + flow * (1.15 - index * 0.025);
+        const squash = 1 - flow * 0.18 + wave;
+
+        const el = particleRefs.current[index];
+        if (!el) {
+          return;
+        }
+
+        el.style.opacity = `${Math.max(particle.opacity * (0.7 + flow * 0.6), 0.08)}`;
+        el.style.filter = `blur(${particle.blur + flow * 5}px) saturate(${1.35 + flow * 0.65}) contrast(${1.05 + flow * 0.15})`;
+        el.style.transform = `translate3d(${current.x - particle.size / 2 + driftX}px, ${current.y - particle.size / 2 + driftY}px, 0) rotate(${angle + wave * 32}deg) scale(${stretch}, ${squash})`;
+        el.style.setProperty("--liquid-seed", `${index * 11}%`);
+        el.style.setProperty("--liquid-flow", `${flow}`);
+      });
+
+      velocityRef.current.x *= 0.88;
+      velocityRef.current.y *= 0.88;
+
+      if (speed < 0.03) {
+        idleFramesRef.current += 1;
+      } else {
+        idleFramesRef.current = 0;
+      }
+
+      if (idleFramesRef.current > 120) {
+        particleRefs.current.forEach((el) => {
+          if (el) {
+            el.style.opacity = "0";
+          }
+        });
+        rafRef.current = null;
+        return;
+      }
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      const x = event.clientX;
+      const y = event.clientY;
+
+      if (!initializedRef.current) {
+        particlesRef.current.forEach((particle) => {
+          particle.x = x;
+          particle.y = y;
+        });
+        targetRef.current = { x, y };
+        previousTargetRef.current = { x, y };
+        initializedRef.current = true;
+      }
+
+      velocityRef.current.x += (x - previousTargetRef.current.x) * 0.72;
+      velocityRef.current.y += (y - previousTargetRef.current.y) * 0.72;
+      targetRef.current = { x, y };
+      previousTargetRef.current = { x, y };
+      idleFramesRef.current = 0;
 
       if (rafRef.current == null) {
-        const tick = () => {
-          const smoothing = 0.12;
-          const targetX = posRef.current.x + flowTarget.current.x;
-          const targetY = posRef.current.y + flowTarget.current.y;
-
-          haloPos.current.x += (targetX - haloPos.current.x) * smoothing;
-          haloPos.current.y += (targetY - haloPos.current.y) * smoothing;
-
-          flowTarget.current.x *= 0.94;
-          flowTarget.current.y *= 0.94;
-
-          const el = haloRef.current;
-          if (el) {
-            const haloSize = size * (hoveringRef.current ? 8 : 6);
-            const tx = haloPos.current.x - haloSize / 2;
-            const ty = haloPos.current.y - haloSize / 2;
-
-            const fx = flowTarget.current.x;
-            const fy = flowTarget.current.y;
-            const mag = Math.hypot(fx, fy);
-            const angle = mag > 0.001 ? (Math.atan2(fy, fx) * 180) / Math.PI : 0;
-            const stretch = 1 + Math.min(mag / 14, 3);
-
-            el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${angle}deg) scaleX(${stretch})`;
-            const bpX = 50 + fx * 0.9;
-            const bpY = 50 + fy * 0.9;
-            el.style.backgroundPosition = `${bpX}% ${bpY}%`;
-            el.style.backgroundSize = `${100 + mag * 80}% ${100 - Math.min(mag * 8, 40)}%`;
-            el.style.filter = `blur(${18 + Math.min(mag * 0.6, 20)}px)`;
-            el.style.opacity = `${0.95 - Math.min(mag * 0.02, 0.6)}`;
-          }
-
-          if (
-            Math.abs(flowTarget.current.x) < 0.12 &&
-            Math.abs(flowTarget.current.y) < 0.12 &&
-            Math.abs(posRef.current.x - haloPos.current.x) < 0.6 &&
-            Math.abs(posRef.current.y - haloPos.current.y) < 0.6
-          ) {
-            rafRef.current = null;
-            return;
-          }
-          rafRef.current = requestAnimationFrame(tick);
-        };
         rafRef.current = requestAnimationFrame(tick);
       }
     };
 
-    const onOver = (e: PointerEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (!target) return;
-      const hoverable = target.closest('a, button, input, textarea, select, label, [role="button"], [data-cursor-hover]');
-      const nextState = Boolean(hoverable);
-      hoveringRef.current = nextState;
-      setIsHovering(nextState);
-    };
-
-    const onOut = () => {
-      hoveringRef.current = false;
-      setIsHovering(false);
-    };
-
     window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerover", onOver);
-    window.addEventListener("pointerout", onOut);
 
     return () => {
+      document.body.classList.remove("has-liquid-cursor");
       window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("pointerover", onOver);
-      window.removeEventListener("pointerout", onOut);
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (rafRef.current) {
+        cancelAnimationFrame(rafRef.current);
+      }
     };
   }, []);
 
-  const scale = isHovering ? 2.2 : 1;
-
   return (
     <>
-      <div
-        ref={haloRef}
-        aria-hidden
-        className={`fixed pointer-events-none z-[9998] cursor-halo ${isHovering ? "animate flow" : ""}`}
-        style={{
-          left: 0,
-          top: 0,
-          width: `${size * (isHovering ? 10 : 6)}px`,
-          height: `${size * (isHovering ? 10 : 6)}px`,
-          transform: `translate3d(${pos.x - (size * (isHovering ? 8 : 6)) / 2}px, ${pos.y - (size * (isHovering ? 8 : 6)) / 2}px, 0)`,
-          transition: "width 260ms cubic-bezier(.2,.9,.2,1), height 260ms cubic-bezier(.2,.9,.2,1), opacity 260ms ease, transform 260ms ease",
-          filter: isHovering ? "blur(14px)" : "blur(18px)",
-        }}
-      />
-
-      <div
-        aria-hidden
-        className="fixed rounded-full bg-white pointer-events-none z-[9999] custom-cursor"
-        style={{
-          left: pos.x,
-          top: pos.y,
-          width: `${size}px`,
-          height: `${size}px`,
-          transform: `translate(-50%, -50%) scale(${scale})`,
-          transition: "transform 180ms cubic-bezier(.2,.9,.2,1)",
-          border: isHovering ? `2px solid rgba(255,255,255,0.95)` : `1px solid rgba(255,255,255,0.85)`,
-          boxShadow: isHovering
-            ? `0 20px 46px ${shadowColor}33, 0 6px 18px rgba(0,0,0,0.35)`
-            : `0 10px 26px ${shadowColor}22, 0 2px 6px rgba(0,0,0,0.35)`,
-        }}
-      />
+      {trail.map((particle, index) => (
+        <div
+          key={index}
+          ref={(element) => {
+            particleRefs.current[index] = element;
+          }}
+          aria-hidden
+          className="cursor-liquid-particle fixed left-0 top-0 pointer-events-none z-[99999]"
+          style={{
+            width: `${particle.size}px`,
+            height: `${particle.size}px`,
+            opacity: 0,
+            transform: "translate3d(-9999px, -9999px, 0)",
+          }}
+        />
+      ))}
     </>
   );
 }

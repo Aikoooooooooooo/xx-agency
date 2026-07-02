@@ -1,0 +1,123 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const copy = [
+  {
+    align: "left",
+    label: "About",
+    text: (
+      <>
+        Nous sommes une agence de communication spécialisée dans la conception
+        d&apos;identités numériques audacieuses et d&apos;expériences de marque immersives.
+      </>
+    ),
+  },
+  {
+    align: "right",
+    label: "Presence",
+    text: (
+      <>
+        Nous construisons des univers visuels qui donnent une présence claire aux marques,
+        du premier regard jusqu&apos;aux contenus qui restent en mémoire.
+      </>
+    ),
+  },
+  {
+    align: "left",
+    label: "Intention",
+    text: <>Chaque détail sert une direction: créer une image forte, fluide et immédiatement reconnaissable.</>,
+  },
+] as const;
+
+export default function AboutSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [visibleItems, setVisibleItems] = useState<number[]>([]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) {
+      return;
+    }
+
+    const revealAll = () => {
+      const frame = window.requestAnimationFrame(() => {
+        setVisibleItems(copy.map((_, index) => index));
+      });
+
+      return () => window.cancelAnimationFrame(frame);
+    };
+
+    if (!("IntersectionObserver" in window)) {
+      return revealAll();
+    }
+
+    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotionQuery.matches) {
+      return revealAll();
+    }
+
+    const handleMotionPreferenceChange = () => {
+      if (reduceMotionQuery.matches) {
+        setVisibleItems(copy.map((_, index) => index));
+      }
+    };
+
+    reduceMotionQuery.addEventListener("change", handleMotionPreferenceChange);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) {
+            return;
+          }
+
+          const index = Number((entry.target as HTMLElement).dataset.aboutIndex);
+          setVisibleItems((current) => (current.includes(index) ? current : [...current, index]));
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        rootMargin: "0px 0px -20% 0px",
+        threshold: 0.2,
+      },
+    );
+
+    const items = section.querySelectorAll<HTMLElement>("[data-about-index]");
+    items.forEach((item) => observer.observe(item));
+
+    return () => {
+      observer.disconnect();
+      reduceMotionQuery.removeEventListener("change", handleMotionPreferenceChange);
+    };
+  }, []);
+
+  return (
+    <section ref={sectionRef} id="about" className="px-2 py-28 sm:px-3 sm:py-40 lg:px-4 lg:py-56">
+      <div className="flex w-full flex-col gap-36 sm:gap-52 lg:gap-72">
+        {copy.map((item, index) => {
+          const isVisible = visibleItems.includes(index);
+          const isRight = item.align === "right";
+
+          return (
+            <div
+              key={item.label}
+              data-about-index={index}
+              className={`w-[min(92vw,46rem)] transition-all duration-700 ease-out sm:w-[min(86vw,52rem)] lg:w-[min(58vw,60rem)] ${
+                isRight ? "ml-auto pt-8 text-right sm:pt-16 lg:pt-24" : "mr-auto text-left"
+              } ${isVisible ? "translate-y-0 opacity-100 blur-0" : "translate-y-10 opacity-0 blur-sm"}`}
+              style={{ transitionDelay: `${index * 90}ms` }}
+            >
+              <p className="text-[0.64rem] uppercase tracking-[0.32em] text-white/42 sm:text-[0.7rem] sm:tracking-[0.45em]">
+                {item.label}
+              </p>
+              <p className="mt-5 text-[1.65rem] leading-[1.08] text-white/72 sm:text-4xl lg:text-[3.25rem]">
+                {item.text}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

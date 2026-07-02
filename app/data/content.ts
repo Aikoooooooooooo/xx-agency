@@ -16,7 +16,7 @@ export const projects: Project[] = [
     title: "Campaign 01",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d",
     description:
-      "Une campagne éditoriale pensée pour raconter l’histoire d’une marque à travers des visuels immersifs et des contenus de marque cohérents.",
+      "Une campagne éditoriale pensée pour raconter l'histoire d'une marque à travers des visuels immersifs et des contenus de marque cohérents.",
     media: [
       {
         type: "image",
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     title: "Strategy 04",
     img: "https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa",
     description:
-      "Une aventure digitale pensée comme une expérience fluide, de l’attention initiale au récit final, avec un impact mémorable.",
+      "Une aventure digitale pensée comme une expérience fluide, de l'attention initiale au récit final, avec un impact mémorable.",
     media: [
       {
         type: "image",
@@ -78,7 +78,7 @@ export const projects: Project[] = [
 
 export const services = [
   ["Stratégie de marque", "Façonner une vision claire, forte et durable de votre identité."],
-  ["Direction créative", "Orchestrer l’univers visuel et narratif de votre marque avec cohérence et intention."],
+  ["Direction créative", "Orchestrer l'univers visuel et narratif de votre marque avec cohérence et intention."],
   ["Contenu & expérience", "Créer des contenus et des récits qui donnent du sens et marquent les esprits."],
   ["Présence digitale", "Développer une présence en ligne qui engage et inspire votre audience."],
 ];
