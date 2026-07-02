@@ -93,8 +93,8 @@ export default function AboutSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="about" className="px-2 py-28 sm:px-3 sm:py-40 lg:px-4 lg:py-56">
-      <div className="flex w-full flex-col gap-36 sm:gap-52 lg:gap-72">
+    <section ref={sectionRef} id="about" className="px-2 py-40 sm:px-3 sm:py-56 lg:px-4 lg:py-72">
+      <div className="flex w-full flex-col gap-44 sm:gap-64 lg:gap-[22rem]">
         {copy.map((item, index) => {
           const isVisible = visibleItems.includes(index);
           const isRight = item.align === "right";
@@ -104,14 +104,14 @@ export default function AboutSection() {
               key={item.label}
               data-about-index={index}
               className={`w-[min(92vw,46rem)] transition-all duration-700 ease-out sm:w-[min(86vw,52rem)] lg:w-[min(58vw,60rem)] ${
-                isRight ? "ml-auto pt-8 text-right sm:pt-16 lg:pt-24" : "mr-auto text-left"
+                isRight ? "ml-auto pt-12 text-right sm:pt-20 lg:pt-32" : "mr-auto text-left"
               } ${isVisible ? "translate-y-0 opacity-100 blur-0" : "translate-y-10 opacity-0 blur-sm"}`}
               style={{ transitionDelay: `${index * 90}ms` }}
             >
               <p className="text-[0.64rem] uppercase tracking-[0.32em] text-white/42 sm:text-[0.7rem] sm:tracking-[0.45em]">
                 {item.label}
               </p>
-              <p className="mt-5 text-[1.65rem] leading-[1.08] text-white/72 sm:text-4xl lg:text-[3.25rem]">
+              <p className="mt-8 text-[1.65rem] leading-[1.08] text-white/72 sm:mt-10 sm:text-4xl lg:text-[3.25rem]">
                 {item.text}
               </p>
             </div>

@@ -41,7 +41,7 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="relative flex min-h-[92svh] items-center justify-center px-4 pb-12 pt-24 sm:min-h-[100svh] sm:px-6 sm:py-0 lg:px-8">
+      <section className="relative flex min-h-[104svh] items-center justify-center px-4 pb-24 pt-32 sm:min-h-[112svh] sm:px-6 sm:pb-28 sm:pt-36 lg:px-8">
         <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover opacity-35 sm:opacity-40">
           <source src="/background.mp4" type="video/mp4" />
         </video>
@@ -49,7 +49,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(0,0,0,0.78)_0%,rgba(0,0,0,0.55)_45%,rgba(0,0,0,0.72)_100%)]" />
 
         <div className="relative w-full max-w-5xl px-1 text-center sm:px-8">
-          <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-2 py-8 sm:px-10 sm:py-14">
+          <div className="mx-auto flex w-full max-w-3xl flex-col items-center px-2 py-12 sm:px-10 sm:py-20">
             <Image
               src="/xx-agency-logo-hero.png"
               alt="XX Agency"
@@ -59,7 +59,7 @@ export default function Home() {
               className="h-auto w-[min(68vw,18rem)] drop-shadow-[0_0_28px_rgba(255,255,255,0.35)] sm:w-[min(44vw,23rem)]"
             />
 
-            <p className="mt-7 max-w-[18rem] text-[0.68rem] uppercase leading-6 tracking-[0.22em] text-white/45 sm:mt-8 sm:max-w-2xl sm:text-base sm:tracking-[0.3em]">
+            <p className="mt-10 max-w-[18rem] text-[0.68rem] uppercase leading-6 tracking-[0.22em] text-white/45 sm:mt-12 sm:max-w-2xl sm:text-base sm:tracking-[0.3em]">
               Création · Stratégie · Digital Experiences
             </p>
           </div>
@@ -71,13 +71,15 @@ export default function Home() {
 
       <WorkSection />
 
-      <section id="team" className="flex min-h-screen px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+      <div aria-hidden className="h-28 sm:h-40 lg:h-56" />
+
+      <section id="team" className="flex min-h-[116svh] px-5 py-28 sm:px-8 sm:py-36 lg:px-10 lg:py-44">
         <div className="flex w-full flex-col justify-end">
-          <div className="mb-7">
+          <div className="mb-10 sm:mb-14">
             <p className="text-[0.66rem] uppercase tracking-[0.32em] text-white/45 sm:text-[0.72rem] sm:tracking-[0.45em]">Equipe</p>
           </div>
 
-          <div className="grid w-full gap-8 sm:grid-cols-2 sm:gap-12 lg:flex lg:justify-between lg:gap-16">
+          <div className="grid w-full gap-10 sm:grid-cols-2 sm:gap-16 lg:flex lg:justify-between lg:gap-20">
             {team.map((member) => (
               <article key={member.name} className="group w-full max-w-[18rem] lg:max-w-[15.5rem]" tabIndex={0}>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[0.5rem] border border-white/10 bg-white/5">
@@ -94,7 +96,7 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-                <h3 className="mt-4 text-base uppercase tracking-[0.18em] text-white/85 sm:text-lg" style={{ fontFamily: "var(--font-libre-baskerville)" }}>
+                <h3 className="mt-6 text-base uppercase tracking-[0.18em] text-white/85 sm:text-lg" style={{ fontFamily: "var(--font-libre-baskerville)" }}>
                   {member.name}
                 </h3>
               </article>
@@ -102,6 +104,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <div aria-hidden className="h-28 sm:h-40 lg:h-56" />
 
       <ContactSection />
     </main>

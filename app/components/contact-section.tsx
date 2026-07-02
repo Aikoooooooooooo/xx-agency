@@ -174,7 +174,7 @@ export default function ContactSection() {
   const bordeauxWashOpacity = clamp((revealProgress - 0.18) / 0.72);
 
   return (
-    <section ref={sectionRef} id="contact" className="flex h-svh items-end justify-center px-3 py-3 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+    <section ref={sectionRef} id="contact" className="flex h-svh items-end justify-center px-3 py-5 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <div className="relative flex min-h-[72svh] w-full max-w-none items-stretch overflow-hidden rounded-[1.25rem] bg-[#0B0B0D] p-2 shadow-[0_30px_100px_rgba(10,2,4,0.55)] sm:min-h-[78svh] sm:rounded-[2.5rem] sm:p-7 lg:p-8">
         <div
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,#1a0308_0%,#3f0712_46%,#7a0f22_100%)]"
@@ -190,16 +190,16 @@ export default function ContactSection() {
         />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(255,255,255,0.1),transparent_35%),radial-gradient(circle_at_50%_100%,rgba(255,114,135,0.16),transparent_38%),radial-gradient(circle_at_bottom_right,rgba(0,0,0,0.28),transparent_42%)]" />
         <div className="absolute inset-0 opacity-20 mix-blend-overlay bg-[url('https://www.transparenttextures.com/patterns/noise.png')]" />
-        <div className="relative flex w-full flex-col justify-between gap-8 rounded-[1rem] p-5 sm:rounded-[2rem] sm:p-8 lg:p-10">
-          <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
+        <div className="relative flex w-full flex-col justify-between gap-12 rounded-[1rem] p-6 sm:rounded-[2rem] sm:p-10 lg:p-14">
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-2xl">
               <p className="text-[0.66rem] uppercase tracking-[0.32em] text-white/70 sm:text-[0.7rem] sm:tracking-[0.4em]">Contact</p>
-              <h2 className="mt-4 text-[2.45rem] font-light leading-[1.02] text-white sm:text-5xl lg:text-7xl" style={{ fontFamily: "var(--font-libre-baskerville)" }}>
+              <h2 className="mt-6 text-[2.45rem] font-light leading-[1.02] text-white sm:text-5xl lg:mt-8 lg:text-7xl" style={{ fontFamily: "var(--font-libre-baskerville)" }}>
                 Une communication qui vous ressemble.
               </h2>
             </div>
 
-            <div className="w-full max-w-sm rounded-[1rem] border border-white/15 bg-black/10 px-4 py-4 backdrop-blur-sm sm:rounded-[1.5rem] sm:px-6 sm:py-6">
+            <div className="w-full max-w-sm rounded-[1rem] border border-white/15 bg-black/10 px-5 py-5 backdrop-blur-sm sm:rounded-[1.5rem] sm:px-7 sm:py-8">
               <p className="text-xs uppercase tracking-[0.26em] text-white/70 sm:text-sm sm:tracking-[0.3em]">Email</p>
               <a
                 href="mailto:xxagency@email.com"
@@ -211,7 +211,7 @@ export default function ContactSection() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-sm text-white/70 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:pt-6">
+          <div className="flex flex-col gap-4 border-t border-white/10 pt-7 text-sm text-white/70 sm:flex-row sm:items-end sm:justify-between sm:gap-6 sm:pt-8">
             <p className="uppercase tracking-[0.24em] sm:tracking-[0.3em]">XX Agency</p>
             <p>Branding Â· Digital Â· Content</p>
           </div>

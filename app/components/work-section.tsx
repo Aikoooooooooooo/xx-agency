@@ -203,7 +203,7 @@ export default function WorkSection() {
       className="relative h-svh bg-[#0B0B0D]"
       aria-labelledby="work-title"
     >
-      <div className="flex h-svh items-center overflow-hidden px-4 py-16 sm:px-8 lg:px-10">
+      <div className="flex h-svh items-center overflow-hidden px-4 py-20 sm:px-8 sm:py-24 lg:px-10">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_45%,rgba(180,28,54,0.22),transparent_28%),radial-gradient(circle_at_22%_60%,rgba(255,255,255,0.08),transparent_30%)]" />
 
         <div
@@ -229,14 +229,14 @@ export default function WorkSection() {
             >
               Social content built to stop the scroll.
             </h2>
-            <p className="ml-auto mt-5 max-w-sm text-xs leading-6 text-white/58 sm:text-sm sm:leading-7">
+            <p className="ml-auto mt-7 max-w-sm text-xs leading-6 text-white/58 sm:text-sm sm:leading-7">
               Concepts, art direction, edits and campaign systems for vertical-first launches.
             </p>
             <button
               type="button"
               onClick={openWorkPage}
               onMouseEnter={() => router.prefetch("/work")}
-              className="mt-6 inline-flex items-center rounded-full border border-white/15 bg-white px-4 py-2.5 text-[0.62rem] uppercase tracking-[0.24em] text-black transition hover:bg-white/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:px-5 sm:py-3 sm:text-[0.68rem]"
+              className="mt-9 inline-flex items-center rounded-full border border-white/15 bg-white px-4 py-2.5 text-[0.62rem] uppercase tracking-[0.24em] text-black transition hover:bg-white/85 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 sm:px-5 sm:py-3 sm:text-[0.68rem]"
             >
               Voir plus
             </button>
