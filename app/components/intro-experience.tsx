@@ -6,12 +6,23 @@ import { useEffect, useRef, useState } from "react";
 export default function IntroExperience() {
   const [isEntering, setIsEntering] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [hasCheckedHash, setHasCheckedHash] = useState(false);
+  const [shouldSkipIntro, setShouldSkipIntro] = useState(false);
   const [isPrimed, setIsPrimed] = useState(false);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
   const logoRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (isHidden) {
+    const frame = window.requestAnimationFrame(() => {
+      setShouldSkipIntro(window.location.hash.length > 0);
+      setHasCheckedHash(true);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    if (isHidden || shouldSkipIntro) {
       return;
     }
 
@@ -36,7 +47,7 @@ export default function IntroExperience() {
       window.removeEventListener("touchmove", preventScroll);
       window.removeEventListener("keydown", preventScrollKeys);
     };
-  }, [isHidden]);
+  }, [isHidden, shouldSkipIntro]);
 
   useEffect(() => {
     const logo = logoRef.current;
@@ -98,7 +109,7 @@ export default function IntroExperience() {
     }, 1180);
   };
 
-  if (isHidden) {
+  if (!hasCheckedHash || isHidden || shouldSkipIntro) {
     return null;
   }
 
