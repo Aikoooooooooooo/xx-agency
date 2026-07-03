@@ -15,6 +15,7 @@ const copy = [
   },
   {
     align: "right",
+    label: undefined,
     text: (
       <>
         Nous construisons des univers visuels qui donnent une présence claire aux marques,
@@ -24,6 +25,7 @@ const copy = [
   },
   {
     align: "left",
+    label: undefined,
     text: <>Chaque détail sert une direction: créer une image forte, fluide et immédiatement reconnaissable.</>,
   },
 ] as const;
@@ -99,7 +101,7 @@ export default function AboutSection() {
 
           return (
             <div
-              key={index}
+              key={item.label ?? index}
               data-about-index={index}
               className={`w-[min(92vw,46rem)] transition-all duration-700 ease-out sm:w-[min(86vw,52rem)] lg:w-[min(58vw,60rem)] ${
                 isRight ? "ml-auto pt-12 text-right sm:pt-20 lg:pt-32" : "mr-auto text-left"
